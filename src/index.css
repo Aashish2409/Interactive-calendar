@@ -1,0 +1,166 @@
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 20% 97%;
+    --foreground: 225 30% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 225 30% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 225 30% 12%;
+
+    --primary: 205 72% 38%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 20% 96%;
+    --secondary-foreground: 225 30% 12%;
+
+    --muted: 220 20% 96%;
+    --muted-foreground: 222 12% 47%;
+
+    --accent: 220 20% 96%;
+    --accent-foreground: 225 30% 12%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 20% 90%;
+    --input: 220 20% 90%;
+    --ring: 205 72% 38%;
+
+    --radius: 0.375rem;
+
+    /* Calendar-specific tokens */
+    --cal-paper: 0 0% 100%;
+    --cal-surface: 220 20% 97%;
+    --cal-ink: 225 30% 12%;
+    --cal-ink-muted: 222 12% 47%;
+    --cal-accent: 205 72% 38%;
+    --cal-accent-light: 210 80% 92%;
+    --cal-accent-dark: 205 72% 20%;
+    --cal-weekend: 0 65% 48%;
+    --cal-festival: 30 80% 52%;
+    --cal-border: 220 20% 90%;
+    --cal-shadow: 0 2px 0 hsl(220 20% 90%), 0 8px 48px rgba(0,0,0,0.11);
+    --cal-transition: 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 230 20% 8%;
+    --foreground: 220 20% 95%;
+
+    --card: 230 15% 10%;
+    --card-foreground: 220 20% 95%;
+
+    --popover: 230 15% 10%;
+    --popover-foreground: 220 20% 95%;
+
+    --primary: 205 72% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 230 15% 15%;
+    --secondary-foreground: 220 20% 95%;
+
+    --muted: 230 15% 15%;
+    --muted-foreground: 220 10% 60%;
+
+    --accent: 230 15% 15%;
+    --accent-foreground: 220 20% 95%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 230 15% 18%;
+    --input: 230 15% 18%;
+    --ring: 205 72% 55%;
+
+    --cal-paper: 230 15% 10%;
+    --cal-surface: 230 15% 13%;
+    --cal-ink: 220 20% 95%;
+    --cal-ink-muted: 240 8% 55%;
+    --cal-accent: 205 72% 55%;
+    --cal-accent-light: 205 50% 15%;
+    --cal-accent-dark: 205 72% 35%;
+    --cal-weekend: 0 65% 55%;
+    --cal-festival: 30 80% 52%;
+    --cal-border: 230 12% 20%;
+    --cal-shadow: 0 2px 0 hsl(230 12% 20%), 0 8px 48px rgba(0,0,0,0.55);
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+/* Calendar animations */
+@keyframes float-up {
+  0%   { transform: translateY(100vh) scale(0); opacity: 0; }
+  10%  { opacity: 0.15; }
+  90%  { opacity: 0.08; }
+  100% { transform: translateY(-10vh) scale(1.4); opacity: 0; }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(32px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cell-appear {
+  from { opacity: 0; transform: scale(0.7); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes spiral-in {
+  from { opacity: 0; transform: scaleY(0); }
+  to   { opacity: 0.35; transform: scaleY(1); }
+}
+
+@keyframes pop-in {
+  from { transform: scale(0.7); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%      { transform: scale(1.4); opacity: 0.6; }
+}
+
+@keyframes slide-in-grid {
+  from { opacity: 0; transform: translateX(18px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
