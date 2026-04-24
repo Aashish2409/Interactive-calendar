@@ -100,3 +100,4 @@ Click the moon/sun icon in the bottom-right of the calendar to toggle dark mode.
 ## 📝 Notes
 
 Notes are saved in your browser's `localStorage` — no backend needed. Notes are scoped either to a selected date range or to the current month.
+// test change
