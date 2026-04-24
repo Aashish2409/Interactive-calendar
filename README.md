@@ -4,7 +4,6 @@ A beautiful, fully interactive wall calendar web app built with React, TypeScrip
 
 ---
 
-
 ## ✨ Features
 
 - **Two-month view** — Current month and the next month displayed side by side
