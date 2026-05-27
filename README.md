@@ -1,4 +1,4 @@
-# 📅 Interactive Wall Calendar
+# Interactive Wall Calendar
 
 A beautiful, fully interactive wall calendar web app built with React, TypeScript, and Tailwind CSS. Designed to look and feel like a real physical wall calendar — with a spiral binding, monthly hero images, date range selection, notes, Indian holidays, and dark mode.
 
